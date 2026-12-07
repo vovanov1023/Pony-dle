@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import BaseModal from '@/components/BaseModal.vue'
 import type { NormalizedCharacter } from '@/types/ponyApi'
 import { formatGender, formatKind } from '@/utils/ukLabels'
 
@@ -27,95 +28,67 @@ const activeImage = computed(() => {
 </script>
 
 <template>
-  <div v-if="character" class="modal-backdrop" @click.self="emit('close')">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="char-detail-title">
-      <div class="modal-header">
-        <div>
-          <h2 id="char-detail-title">{{ character.name }}</h2>
-          <p v-if="character.alias" class="alias">{{ character.alias }}</p>
+  <BaseModal
+    v-if="character"
+    max-width="720px"
+    labelled-by="char-detail-title"
+    :z-index="60"
+    @close="emit('close')"
+  >
+    <template #header>
+      <div>
+        <h2 id="char-detail-title" class="detail-title">{{ character.name }}</h2>
+        <p v-if="character.alias" class="alias">{{ character.alias }}</p>
+      </div>
+    </template>
+
+    <div class="detail-grid">
+      <div class="gallery-col">
+        <div class="main-img-box">
+          <img v-if="activeImage" :src="activeImage" :alt="character.name" class="main-img" />
+          <div v-else class="no-img">Немає зображення</div>
         </div>
-        <button type="button" class="close-btn" aria-label="Закрити" @click="emit('close')">✕</button>
+
+        <div v-if="character.images.length > 1" class="thumb-strip">
+          <button
+            v-for="(img, idx) in character.images"
+            :key="img"
+            type="button"
+            class="thumb-btn"
+            :class="{ 'is-active': idx === activeImageIndex }"
+            @click="activeImageIndex = idx"
+          >
+            <img :src="img" :alt="`${character.name} образ ${idx + 1}`" />
+          </button>
+        </div>
       </div>
 
-      <div class="detail-grid">
-        <div class="gallery-col">
-          <div class="main-img-box">
-            <img v-if="activeImage" :src="activeImage" :alt="character.name" class="main-img" />
-            <div v-else class="no-img">Немає зображення</div>
-          </div>
-
-          <div v-if="character.images.length > 1" class="thumb-strip">
-            <button
-              v-for="(img, idx) in character.images"
-              :key="img"
-              type="button"
-              class="thumb-btn"
-              :class="{ 'is-active': idx === activeImageIndex }"
-              @click="activeImageIndex = idx"
-            >
-              <img :src="img" :alt="`${character.name} образ ${idx + 1}`" />
-            </button>
-          </div>
+      <div class="info-col">
+        <div class="tag-group">
+          <span class="pill">{{ formatGender(character.gender) }}</span>
+          <span v-for="k in character.kinds" :key="k" class="pill accent">{{ formatKind(k) }}</span>
         </div>
 
-        <div class="info-col">
-          <div class="tag-group">
-            <span class="pill">{{ formatGender(character.gender) }}</span>
-            <span v-for="k in character.kinds" :key="k" class="pill accent">{{ formatKind(k) }}</span>
-          </div>
-
-          <div class="info-block">
-            <h4>Місце проживання</h4>
-            <p class="multiline">{{ character.rawResidence || 'Невідомо' }}</p>
-          </div>
-
-          <div class="info-block">
-            <h4>Рід занять</h4>
-            <p class="multiline">{{ character.rawOccupation || 'Невідомо' }}</p>
-          </div>
-
-          <a :href="character.url" target="_blank" rel="noopener noreferrer" class="wiki-link">
-            Відкрити на MLP Fandom Wiki ↗
-          </a>
+        <div class="info-block">
+          <h4>Місце проживання</h4>
+          <p class="multiline">{{ character.rawResidence || 'Невідомо' }}</p>
         </div>
+
+        <div class="info-block">
+          <h4>Рід занять</h4>
+          <p class="multiline">{{ character.rawOccupation || 'Невідомо' }}</p>
+        </div>
+
+        <a :href="character.url" target="_blank" rel="noopener noreferrer" class="wiki-link">
+          Відкрити на MLP Fandom Wiki ↗
+        </a>
       </div>
     </div>
-  </div>
+  </BaseModal>
 </template>
 
 <style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(12, 10, 24, 0.65);
-  backdrop-filter: blur(4px);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  z-index: 60;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 720px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--surface-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 22px;
-  padding: 1.5rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.1rem;
-}
-
-.modal-header h2 {
+.detail-title {
   font-size: 1.4rem;
   font-weight: 800;
 }
@@ -123,17 +96,6 @@ const activeImage = computed(() => {
 .alias {
   color: var(--text-muted);
   font-size: 0.9rem;
-}
-
-.close-btn {
-  border: none;
-  background: var(--surface-muted);
-  color: var(--text-primary);
-  width: 2rem;
-  height: 2rem;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 700;
 }
 
 .detail-grid {
@@ -203,21 +165,6 @@ const activeImage = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-}
-
-.pill {
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--surface-muted);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.pill.accent {
-  background: var(--accent-soft);
-  color: var(--accent-primary);
-  border-color: transparent;
 }
 
 .info-block h4 {

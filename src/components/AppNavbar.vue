@@ -26,11 +26,11 @@ const { theme, toggleTheme } = useTheme()
         </div>
       </RouterLink>
 
-      <nav class="nav-links" aria-label="Головна навігація">
-        <RouterLink to="/" class="nav-link" active-class="is-active">
+      <nav class="segmented" aria-label="Головна навігація">
+        <RouterLink to="/" class="seg-btn" active-class="is-active">
           Pony-dle
         </RouterLink>
-        <RouterLink to="/codex" class="nav-link" active-class="is-active">
+        <RouterLink to="/codex" class="seg-btn" active-class="is-active">
           Кодекс Еквестрії
         </RouterLink>
       </nav>
@@ -131,36 +131,6 @@ const { theme, toggleTheme } = useTheme()
 .brand-sub {
   font-size: 0.72rem;
   color: var(--text-muted);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--surface-muted);
-  padding: 0.25rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 9px;
-  transition: all 0.2s ease;
-}
-
-.nav-link:hover {
-  color: var(--text-primary);
-}
-
-.nav-link.is-active {
-  background: var(--surface-card);
-  color: var(--accent-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .nav-actions {

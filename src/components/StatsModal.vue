@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import BaseModal from '@/components/BaseModal.vue'
 import { STREAK_META } from '@/composables/usePonyGame'
 import type { GameStats } from '@/types/game'
 
@@ -30,113 +31,59 @@ const distributionRows = computed(() => {
 </script>
 
 <template>
-  <div class="modal-backdrop" @click.self="emit('close')">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="stats-title">
-      <div class="modal-header">
-        <h2 id="stats-title">Статистика гравця</h2>
-        <button type="button" class="close-btn" aria-label="Закрити" @click="emit('close')">✕</button>
+  <BaseModal title="Статистика гравця" max-width="500px" labelled-by="stats-title" @close="emit('close')">
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <span class="kpi-val">{{ stats.gamesPlayed }}</span>
+        <span class="kpi-label">Зіграно</span>
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <span class="kpi-val">{{ stats.gamesPlayed }}</span>
-          <span class="kpi-label">Зіграно</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-val">{{ stats.gamesWon }}</span>
-          <span class="kpi-label">Перемог</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-val">{{ winRate }}%</span>
-          <span class="kpi-label">Успішність</span>
-        </div>
+      <div class="kpi-box">
+        <span class="kpi-val">{{ stats.gamesWon }}</span>
+        <span class="kpi-label">Перемог</span>
       </div>
-
-      <div class="streaks-section">
-        <h3>Серії перемог за режимами</h3>
-        <div class="streaks-grid">
-          <div v-for="item in STREAK_META" :key="item.key" class="streak-card">
-            <span class="streak-mode">{{ item.label }}</span>
-            <div class="streak-nums">
-              <span>🔥 {{ stats.streaks[item.key].current }}</span>
-              <span class="streak-best">Рекорд: {{ stats.streaks[item.key].best }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="dist-section">
-        <h3>Розподіл спроб</h3>
-        <p v-if="distributionRows.length === 0" class="empty-msg">
-          Виграйте раунд, щоб побачити статистику спроб.
-        </p>
-        <div v-else class="dist-list">
-          <div v-for="row in distributionRows" :key="row.tries" class="dist-row">
-            <span class="dist-tries">{{ row.tries }}</span>
-            <div class="dist-bar-bg">
-              <div class="dist-bar" :style="{ width: `${row.widthPercent}%` }">
-                {{ row.count }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="reset-btn" @click="emit('reset')">Скинути статистику</button>
+      <div class="kpi-box">
+        <span class="kpi-val">{{ winRate }}%</span>
+        <span class="kpi-label">Успішність</span>
       </div>
     </div>
-  </div>
+
+    <div class="section">
+      <h3>Серії перемог за режимами</h3>
+      <div class="streaks-grid">
+        <div v-for="item in STREAK_META" :key="item.key" class="streak-card">
+          <span class="streak-mode">{{ item.label }}</span>
+          <div class="streak-nums">
+            <span>🔥 {{ stats.streaks[item.key].current }}</span>
+            <span class="streak-best">Рекорд: {{ stats.streaks[item.key].best }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Розподіл спроб</h3>
+      <p v-if="distributionRows.length === 0" class="empty-msg">
+        Виграйте раунд, щоб побачити статистику спроб.
+      </p>
+      <div v-else class="dist-list">
+        <div v-for="row in distributionRows" :key="row.tries" class="dist-row">
+          <span class="dist-tries">{{ row.tries }}</span>
+          <div class="dist-bar-bg">
+            <div class="dist-bar" :style="{ width: `${row.widthPercent}%` }">
+              {{ row.count }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="reset-btn" @click="emit('reset')">Скинути статистику</button>
+    </div>
+  </BaseModal>
 </template>
 
 <style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(12, 10, 24, 0.6);
-  backdrop-filter: blur(4px);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  z-index: 50;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 500px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--surface-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  padding: 1.4rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.modal-header h2 {
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.close-btn {
-  border: none;
-  background: var(--surface-muted);
-  color: var(--text-primary);
-  width: 2rem;
-  height: 2rem;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 700;
-}
-
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -165,12 +112,11 @@ const distributionRows = computed(() => {
   color: var(--text-muted);
 }
 
-.streaks-section {
+.section {
   margin-bottom: 1.15rem;
 }
 
-.streaks-section h3,
-.dist-section h3 {
+.section h3 {
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 0.55rem;
@@ -251,7 +197,6 @@ const distributionRows = computed(() => {
 }
 
 .modal-footer {
-  margin-top: 1.2rem;
   display: flex;
   justify-content: flex-end;
 }

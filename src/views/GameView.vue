@@ -158,7 +158,7 @@ async function copyShare() {
 
       <div v-else-if="loadError" class="state-box error">
         <p>{{ loadError }}</p>
-        <button type="button" class="primary-btn" @click="initGame">Спробувати ще раз</button>
+        <button type="button" class="btn-primary" @click="initGame">Спробувати ще раз</button>
       </div>
 
       <template v-else>
@@ -250,16 +250,16 @@ async function copyShare() {
         <p v-else>Пощастить наступного разу — перегляньте профіль персонажа у Кодексі!</p>
       </div>
       <div class="result-actions">
-        <button type="button" class="secondary-btn" @click="inspectedCharacter = target">
+        <button type="button" class="btn-secondary" @click="inspectedCharacter = target">
           Картка персонажа
         </button>
-        <button type="button" class="secondary-btn" @click="copyShare">
+        <button type="button" class="btn-secondary" @click="copyShare">
           {{ copiedShare ? '✓ Скопійовано!' : '📋 Поділитися' }}
         </button>
         <button
           v-if="gameMode === 'endless'"
           type="button"
-          class="primary-btn"
+          class="btn-primary"
           @click="startRound({ avoidTargetId: target.id })"
         >
           Наступний поні →
@@ -267,7 +267,7 @@ async function copyShare() {
         <button
           v-else
           type="button"
-          class="primary-btn"
+          class="btn-primary"
           @click="setGameMode('endless')"
         >
           Нескінченний режим →
@@ -348,33 +348,6 @@ async function copyShare() {
 
 .streak-divider {
   opacity: 0.5;
-}
-
-.segmented {
-  display: inline-flex;
-  background: var(--surface-muted);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 0.22rem;
-  gap: 0.2rem;
-}
-
-.seg-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.82rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.seg-btn.is-active {
-  background: var(--surface-card);
-  color: var(--accent-primary);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .state-box {
@@ -563,27 +536,6 @@ async function copyShare() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.primary-btn,
-.secondary-btn {
-  border-radius: 12px;
-  padding: 0.6rem 1rem;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  border: none;
-}
-
-.primary-btn {
-  background: var(--accent-gradient);
-  color: #fff;
-}
-
-.secondary-btn {
-  background: var(--surface-muted);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
 }
 
 @media (max-width: 760px) {
