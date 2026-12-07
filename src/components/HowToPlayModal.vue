@@ -24,8 +24,9 @@ const emit = defineEmits<{
         </li>
         <li><span class="badge none">Сірий</span> Збігів немає.</li>
         <li>
-          <span class="badge neutral">↑ / ↓</span> У колонці <strong>Образи (Wiki)</strong>
-          показує, більше чи менше образів/зображень має загаданий персонаж на Wiki.
+          <span class="badge neutral">↑ / ↓</span> У колонках <strong>Образи (Wiki)</strong> та
+          <strong>Алфавіт</strong> показує напрямок (більше/менше образів або далі/раніше за A–Z;
+          жовтий в алфавіті означає ту саму першу літеру).
         </li>
       </ul>
 

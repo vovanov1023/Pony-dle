@@ -9,7 +9,7 @@ An interactive **Wordle / LoLdle-style** character guessing game and searchable 
   - **Daily & Endless Modes**: Deterministic daily challenge seeded by local date (`YYYY-MM-DD`) plus unlimited random rounds.
   - **Two Character Pools**: Play with **Main Cast** (iconic characters) or **All** characters with complete Wiki attributes.
   - **4 Independent Mode Streaks**: Tracks separate current and best win streaks for `Daily · Main Cast`, `Daily · All`, `Endless · Main Cast`, and `Endless · All`.
-  - **Attribute Matching Engine**: Compares `Gender`, `Species` (`kind[]`), normalized `Regions`, `Roles`, and `Wiki Forms` count with exact (`Green`), partial set overlap (`Yellow`), miss (`Gray`), and `↑` / `↓` direction indicators.
+  - **Attribute Matching Engine**: Compares `Gender`, `Species` (`kind[]`), normalized `Regions`, `Roles`, `Wiki Forms` count, and alphabetical `Name` order (`A–Z`) with exact (`Green`), partial set/initial overlap (`Yellow`), miss (`Gray`), and `↑` / `↓` direction indicators.
   - **Autocomplete Search & Keyboard Navigation**: Filter by name or alias with arrow-key and Enter selection.
   - **Progressive Text Clues**: Role/alias clue unlocks after 3 guesses; residence and masked name pattern (`T_______   S______`) unlocks after 5 guesses.
   - **Local Persistence & Share**: Saves player statistics, per-mode streaks, guess distribution, and daily progress in `localStorage`, and copies an emoji grid (`🟩🟨⬛🔼🔽`) to the clipboard.

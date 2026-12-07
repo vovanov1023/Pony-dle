@@ -23,6 +23,8 @@ const REGION_RULES: ReadonlyArray<{ label: string; patterns: RegExp[] }> = [
   { label: 'Klugetown', patterns: [/klugetown/i] },
   { label: 'Tartarus', patterns: [/tartarus/i] },
   { label: 'Our Town', patterns: [/our town/i] },
+  { label: 'Human World', patterns: [/human world/i, /canterlot high/i, /crystal prep/i] },
+  { label: 'Maretropolis', patterns: [/maretropolis/i] },
 ]
 
 const ROLE_RULES: ReadonlyArray<{ label: string; patterns: RegExp[] }> = [
@@ -76,7 +78,17 @@ export function extractRoleTags(rawOccupation?: string): string[] {
   return matched
 }
 
+export function isDuplicateOrGroupName(name: string): boolean {
+  return (
+    /\(EG\)/i.test(name) ||
+    /\band\b/i.test(name) ||
+    /^Cutie Mark Crusaders/i.test(name) ||
+    /families$/i.test(name)
+  )
+}
+
 export function normalizeCharacter(raw: RawCharacter): NormalizedCharacter {
+  const name = raw.name.trim()
   const gender = normalizeGender(raw.sex)
   const kinds = Array.isArray(raw.kind) ? raw.kind.filter(Boolean) : []
   const regions = extractRegions(raw.residence)
@@ -84,6 +96,7 @@ export function normalizeCharacter(raw: RawCharacter): NormalizedCharacter {
   const images = Array.isArray(raw.image) ? raw.image.filter(Boolean) : []
 
   const isPlayable =
+    !isDuplicateOrGroupName(name) &&
     images.length > 0 &&
     gender !== 'Other' &&
     kinds.length > 0 &&
@@ -92,7 +105,7 @@ export function normalizeCharacter(raw: RawCharacter): NormalizedCharacter {
 
   return {
     id: raw.id,
-    name: raw.name.trim(),
+    name,
     alias: raw.alias?.trim() || null,
     url: raw.url,
     gender,

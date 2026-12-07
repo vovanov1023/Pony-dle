@@ -80,10 +80,25 @@ describe('guessEngine', () => {
     expect(evaluation.regions.status).toBe('none')
     expect(evaluation.roles.status).toBe('partial')
     expect(evaluation.forms.direction).toBe('higher')
+    expect(evaluation.alphabet).toEqual({
+      letter: 'P',
+      status: 'none',
+      direction: 'after',
+    })
+
+    const sameInitial = evaluateGuess(
+      makeChar({ id: 99, name: 'Spoiled Rich' }),
+      makeChar({ id: 58, name: 'Silver Spoon' }),
+    )
+    expect(sameInitial.alphabet).toEqual({
+      letter: 'S',
+      status: 'partial',
+      direction: 'before',
+    })
 
     const winShare = formatShareGrid([evaluation], 'Test', true)
     expect(winShare).toContain('1/8')
-    expect(winShare).toContain('🟩🟨⬛🟨🔼')
+    expect(winShare).toContain('🟩🟨⬛🟨🔼⬛')
 
     const lossShare = formatShareGrid([evaluation], 'Test', false)
     expect(lossShare).toContain('X/8')

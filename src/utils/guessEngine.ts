@@ -1,5 +1,6 @@
 import {
   MAX_ATTEMPTS,
+  type AlphabetComparison,
   type GuessEvaluation,
   type MatchStatus,
   type NumberComparison,
@@ -34,6 +35,26 @@ export function evaluateNumberMatch(guessValue: number, targetValue: number): Nu
   }
 }
 
+export function evaluateAlphabetMatch(
+  guess: NormalizedCharacter,
+  target: NormalizedCharacter,
+): AlphabetComparison {
+  const letter = guess.name.charAt(0).toUpperCase()
+  if (guess.id === target.id) {
+    return { letter, status: 'exact', direction: 'equal' }
+  }
+
+  const targetLetter = target.name.charAt(0).toUpperCase()
+  const cmp = guess.name.localeCompare(target.name, 'en', { sensitivity: 'base' })
+  const direction = cmp < 0 ? 'after' : cmp > 0 ? 'before' : 'equal'
+
+  return {
+    letter,
+    status: letter === targetLetter ? 'partial' : 'none',
+    direction,
+  }
+}
+
 export function evaluateGuess(
   guess: NormalizedCharacter,
   target: NormalizedCharacter,
@@ -51,6 +72,7 @@ export function evaluateGuess(
     status: evaluateSetMatch(guess.roles, target.roles),
   }
   const forms = evaluateNumberMatch(guess.formsCount, target.formsCount)
+  const alphabet = evaluateAlphabetMatch(guess, target)
 
   return {
     character: guess,
@@ -63,6 +85,7 @@ export function evaluateGuess(
     regions,
     roles,
     forms,
+    alphabet,
   }
 }
 
@@ -138,6 +161,7 @@ export function formatShareGrid(
       statusToEmoji(row.regions.status),
       statusToEmoji(row.roles.status),
       formCell,
+      statusToEmoji(row.alphabet.status),
     ].join('')
   })
 

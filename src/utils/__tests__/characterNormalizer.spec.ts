@@ -58,5 +58,18 @@ describe('characterNormalizer', () => {
       image: ['https://example.com/sb.png'],
     })
     expect(incomplete.isPlayable).toBe(false)
+
+    const egDuplicate = normalizeCharacter({
+      id: 314,
+      name: 'Octavia Melody (EG)',
+      url: 'https://example.com',
+      sex: 'Female',
+      residence: 'Human world',
+      occupation: 'Student',
+      kind: ['Human'],
+      image: ['https://example.com/octavia-eg.png'],
+    })
+    expect(egDuplicate.regions).toEqual(['Human World'])
+    expect(egDuplicate.isPlayable).toBe(false)
   })
 })

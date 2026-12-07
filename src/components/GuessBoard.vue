@@ -22,6 +22,7 @@ const emit = defineEmits<{
         <div class="col-head">Регіони</div>
         <div class="col-head">Ролі</div>
         <div class="col-head" title="Кількість окремих образів персонажа на MLP Wiki">Образи (Wiki)</div>
+        <div class="col-head" title="Перша літера та позиція імені за алфавітом (A–Z)">Алфавіт</div>
       </div>
 
       <div
@@ -84,14 +85,25 @@ const emit = defineEmits<{
           </span>
           <span v-else class="dir-arrow">✓</span>
         </div>
+
+        <div class="cell flip-cell number-cell" :class="`status-${row.alphabet.status}`" style="--delay: 0.46s">
+          <span class="big-num">{{ row.alphabet.letter }}</span>
+          <span v-if="row.alphabet.direction === 'after'" class="dir-arrow" title="Загадане ім'я далі за алфавітом (A→Z)">
+            ↑ Далі
+          </span>
+          <span v-else-if="row.alphabet.direction === 'before'" class="dir-arrow" title="Загадане ім'я раніше за алфавітом (Z→A)">
+            ↓ Раніше
+          </span>
+          <span v-else class="dir-arrow">✓</span>
+        </div>
       </div>
     </div>
 
     <div class="legend">
       <span class="legend-item"><i class="swatch exact" /> Точний збіг</span>
-      <span class="legend-item"><i class="swatch partial" /> Частковий збіг</span>
+      <span class="legend-item"><i class="swatch partial" /> Частковий збіг (або та сама 1-ша літера)</span>
       <span class="legend-item"><i class="swatch none" /> Немає збігу</span>
-      <span class="legend-item">↑ / ↓ У загаданого більше або менше образів на Wiki</span>
+      <span class="legend-item">↑ / ↓ Більше або менше (форми / алфавіт A–Z)</span>
     </div>
   </div>
 </template>
@@ -109,9 +121,9 @@ const emit = defineEmits<{
 
 .board-grid {
   display: grid;
-  grid-template-columns: minmax(150px, 1.3fr) minmax(85px, 0.75fr) repeat(3, minmax(135px, 1.15fr)) minmax(95px, 0.85fr);
+  grid-template-columns: minmax(140px, 1.25fr) minmax(82px, 0.72fr) repeat(3, minmax(125px, 1.1fr)) minmax(85px, 0.78fr) minmax(85px, 0.78fr);
   gap: 0.55rem;
-  min-width: 740px;
+  min-width: 820px;
 }
 
 .header-row {

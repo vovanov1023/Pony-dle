@@ -4,6 +4,7 @@ export const MAX_ATTEMPTS = 8
 
 export type MatchStatus = 'exact' | 'partial' | 'none'
 export type NumberDirection = 'equal' | 'higher' | 'lower'
+export type AlphabetDirection = 'equal' | 'after' | 'before'
 
 export type GameMode = 'daily' | 'endless'
 export type CharacterPoolMode = 'main' | 'all'
@@ -18,6 +19,12 @@ export interface NumberComparison {
   value: number
   status: MatchStatus
   direction: NumberDirection
+}
+
+export interface AlphabetComparison {
+  letter: string
+  status: MatchStatus
+  direction: AlphabetDirection
 }
 
 export interface SetComparison {
@@ -36,6 +43,7 @@ export interface GuessEvaluation {
   regions: SetComparison
   roles: SetComparison
   forms: NumberComparison
+  alphabet: AlphabetComparison
 }
 
 export interface GameStats {

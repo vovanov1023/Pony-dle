@@ -57,6 +57,8 @@ const REGION_UK: Record<string, string> = {
   Klugetown: 'Клуджтаун',
   Tartarus: 'Тартар',
   'Our Town': 'Наше Містечко',
+  'Human World': 'Людський світ',
+  Maretropolis: 'Метрополіс',
   'Other Region': 'Інший регіон',
 }
 

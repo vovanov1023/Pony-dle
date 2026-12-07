@@ -93,7 +93,7 @@ async function copyShare() {
           <h1 class="hero-title">Вгадай сьогоднішнього поні</h1>
           <p class="hero-sub">
             У вас є <strong>{{ maxAttempts }} спроб</strong>, щоб порівняти стать, вид, регіони,
-            ролі та кількість образів з <code>ponyapi.net</code>.
+            ролі, образи та алфавіт із <code>ponyapi.net</code>.
           </p>
         </div>
 
